@@ -1,0 +1,391 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jonas Styno Iboko - Contact</title>
+    <style>
+        /* Reset CSS */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f5f5;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        /* Container */
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        
+        /* Header */
+        header {
+            background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+            color: white;
+            padding: 2rem 0;
+            text-align: center;
+        }
+        
+        header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+            background: linear-gradient(45deg, #6e48aa, #9d50bb);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        /* Navigation */
+        nav {
+            background-color: #333;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+            justify-content: center;
+        }
+        
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            padding: 1rem 1.5rem;
+            display: block;
+            transition: all 0.3s ease;
+        }
+        
+        nav ul li a:hover {
+            background-color: #6e48aa;
+        }
+        
+        /* Main Content */
+        main {
+            padding: 2rem 0;
+        }
+        
+        /* Sections */
+        .section {
+            margin-bottom: 3rem;
+            background: white;
+            border-radius: 12px;
+            padding: 2rem;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+        }
+        
+        .section h2 {
+            color: #6e48aa;
+            font-size: 2.2rem;
+            margin-bottom: 1.5rem;
+            text-align: center;
+            position: relative;
+        }
+        
+        .section h2::after {
+            content: '';
+            width: 80px;
+            height: 3px;
+            background: linear-gradient(45deg, #6e48aa, #9d50bb);
+            display: block;
+            margin: 0.5rem auto;
+        }
+        
+        /* Contact Info */
+        .contact-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            text-align: center;
+        }
+        
+        .contact-item {
+            background: #f8f9fa;
+            padding: 2rem 1.5rem;
+            border-radius: 12px;
+            border-left: 4px solid #6e48aa;
+            transition: transform 0.3s ease;
+        }
+        
+        .contact-item:hover {
+            transform: translateY(-5px);
+        }
+        
+        .contact-item h3 {
+            color: #6e48aa;
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+        }
+        
+        .contact-item p {
+            font-size: 1.1rem;
+            margin-bottom: 1rem;
+        }
+        
+        /* Buttons */
+        .btn {
+            display: inline-block;
+            background: linear-gradient(45deg, #6e48aa, #9d50bb);
+            color: white;
+            padding: 0.8rem 2rem;
+            border-radius: 25px;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            margin: 0.5rem;
+        }
+        
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(110, 72, 170, 0.3);
+        }
+        
+        .btn-whatsapp {
+            background: #25D366;
+            font-size: 1.1rem;
+            padding: 1rem 2rem;
+        }
+        
+        .btn-whatsapp:hover {
+            background: #1da851;
+            box-shadow: 0 5px 15px rgba(37, 211, 102, 0.3);
+        }
+        
+        .btn-email {
+            background: #0084ff;
+            font-size: 1.1rem;
+            padding: 1rem 2rem;
+        }
+        
+        .btn-email:hover {
+            background: #0066cc;
+            box-shadow: 0 5px 15px rgba(0, 132, 255, 0.3);
+        }
+        
+        /* Contact Form */
+        .contact-form {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: #6e48aa;
+            font-weight: bold;
+        }
+        
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.8rem;
+            border: 2px solid #e9ecef;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border-color 0.3s ease;
+        }
+        
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #6e48aa;
+        }
+        
+        .form-group textarea {
+            height: 120px;
+            resize: vertical;
+        }
+        
+        /* WhatsApp Button */
+        .whatsapp-btn {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: #25D366;
+            color: white;
+            padding: 15px;
+            border-radius: 50%;
+            text-decoration: none;
+            font-size: 24px;
+            box-shadow: 0 4px 12px rgba(37, 211, 102, 0.4);
+            transition: all 0.3s ease;
+            z-index: 1000;
+        }
+        
+        .whatsapp-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 6px 20px rgba(37, 211, 102, 0.6);
+        }
+        
+        /* Footer */
+        footer {
+            background: #333;
+            color: white;
+            text-align: center;
+            padding: 2rem 0;
+            margin-top: 3rem;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            nav ul {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .contact-info {
+                grid-template-columns: 1fr;
+            }
+            
+            header h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <h1>📞 Contactez-moi</h1>
+            <p>Prêt à collaborer sur votre prochain projet ?</p>
+        </div>
+    </header>
+    
+    <!-- Navigation -->
+    <nav>
+        <div class="container">
+            <ul>
+                <li><a href="index.html">Accueil</a></li>
+                <li><a href="activites.html">Activités</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+    
+    <!-- Main Content -->
+    <main class="container">
+        <!-- Section Contact Principal -->
+        <section class="section">
+            <h2>📱 Mes Coordonnées</h2>
+            <div class="contact-info">
+                <div class="contact-item">
+                    <h3>📧 Email Professionnel</h3>
+                    <p>jonasibokopunde@gmail.com</p>
+                    <a href="mailto:jonasibokopunde@gmail.com" class="btn btn-email">Envoyer un Email</a>
+                </div>
+                
+                <div class="contact-item">
+                    <h3>📱 WhatsApp</h3>
+                    <p>+243 999 966 823</p>
+                    <a href="https://wa.me/243999966823" class="btn btn-whatsapp" target="_blank">Contacter sur WhatsApp</a>
+                </div>
+                
+                <div class="contact-item">
+                    <h3>🌐 Réseaux Sociaux</h3>
+                    <p>Suivez-moi sur les réseaux</p>
+                    <a href="#" class="btn">Facebook</a>
+                    <a href="#" class="btn">Twitter</a>
+                    <a href="#" class="btn">Instagram</a>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Section Formulaire de Contact -->
+        <section class="section">
+            <h2>✉️ Envoyez-moi un Message</h2>
+            <div class="contact-form">
+                <form action="#" method="POST">
+                    <div class="form-group">
+                        <label for="nom">Nom complet *</label>
+                        <input type="text" id="nom" name="nom" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="email">Email *</label>
+                        <input type="email" id="email" name="email" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="telephone">Téléphone</label>
+                        <input type="tel" id="telephone" name="telephone">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="sujet">Sujet *</label>
+                        <input type="text" id="sujet" name="sujet" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="message">Message *</label>
+                        <textarea id="message" name="message" required placeholder="Décrivez votre projet ou votre demande..."></textarea>
+                    </div>
+                    
+                    <div style="text-align: center;">
+                        <button type="submit" class="btn" style="border: none; cursor: pointer; font-size: 1.1rem;">Envoyer le Message</button>
+                    </div>
+                </form>
+            </div>
+        </section>
+        
+        <!-- Section Services -->
+        <section class="section">
+            <h2>🤝 Domaines de Collaboration</h2>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem; margin-top: 2rem;">
+                <div style="background: #f8f9fa; padding: 1.5rem; border-radius: 8px; border-left: 4px solid #6e48aa;">
+                    <h3 style="color: #6e48aa;">🎪 Événements Culturels</h3>
+                    <p>Organisation et animation d'événements artistiques, concerts, festivals et cérémonies.</p>
+                </div>
+                <div style="background: #f8f9fa; padding: 1.5rem; border-radius: 8px; border-left: 4px solid #6e48aa;">
+                    <h3 style="color: #6e48aa;">📰 Couverture Médiatique</h3>
+                    <p>Reportages journalistiques, interviews et documentation d'événements socioculturels.</p>
+                </div>
+                <div style="background: #f8f9fa; padding: 1.5rem; border-radius: 8px; border-left: 4px solid #6e48aa;">
+                    <h3 style="color: #6e48aa;">🎵 Management Artistique</h3>
+                    <p>Accompagnement d'artistes, promotion musicale et développement de carrière artistique.</p>
+                </div>
+                <div style="background: #f8f9fa; padding: 1.5rem; border-radius: 8px; border-left: 4px solid #6e48aa;">
+                    <h3 style="color: #6e48aa;">🌍 Projets Touristiques</h3>
+                    <p>Conception d'expériences touristiques authentiques et valorisation du patrimoine culturel.</p>
+                </div>
+                <div style="background: #f8f9fa; padding: 1.5rem; border-radius: 8px; border-left: 4px solid #6e48aa;">
+                    <h3 style="color: #6e48aa;">🎓 Formation & Coaching</h3>
+                    <p>Formations en communication, coaching artistique et développement personnel.</p>
+                </div>
+                <div style="background: #f8f9fa; padding: 1.5rem; border-radius: 8px; border-left: 4px solid #6e48aa;">
+                    <h3 style="color: #6e48aa;">📝 Rédaction & Édition</h3>
+                    <p>Création de contenus éditoriaux, articles et documentation d'événements culturels.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+    
+    <!-- Bouton WhatsApp flottant -->
+    <a href="https://wa.me/243999966823" class="whatsapp-btn" target="_blank" title="Contactez-moi sur WhatsApp">
+        📱
+    </a>
+    
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 Jonas Styno Iboko - Tonton JØ. Tous droits réservés.</p>
+            <p style="margin-top: 0.5rem; opacity: 0.8;">Journaliste | Manager Événementiel | Consultant & Coach</p>
+        </div>
+    </footer>
+</body>
+</html>

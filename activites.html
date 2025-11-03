@@ -1,0 +1,314 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jonas Styno Iboko - Activités & Événements</title>
+    <style>
+        /* Reset CSS */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f5f5;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        /* Container */
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        
+        /* Header */
+        header {
+            background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+            color: white;
+            padding: 2rem 0;
+            text-align: center;
+        }
+        
+        header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+            background: linear-gradient(45deg, #6e48aa, #9d50bb);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        /* Navigation */
+        nav {
+            background-color: #333;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+            justify-content: center;
+        }
+        
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            padding: 1rem 1.5rem;
+            display: block;
+            transition: all 0.3s ease;
+        }
+        
+        nav ul li a:hover {
+            background-color: #6e48aa;
+        }
+        
+        /* Main Content */
+        main {
+            padding: 2rem 0;
+        }
+        
+        /* Sections */
+        .section {
+            margin-bottom: 3rem;
+            background: white;
+            border-radius: 12px;
+            padding: 2rem;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+        }
+        
+        .section h2 {
+            color: #6e48aa;
+            font-size: 2.2rem;
+            margin-bottom: 1.5rem;
+            text-align: center;
+            position: relative;
+        }
+        
+        .section h2::after {
+            content: '';
+            width: 80px;
+            height: 3px;
+            background: linear-gradient(45deg, #6e48aa, #9d50bb);
+            display: block;
+            margin: 0.5rem auto;
+        }
+        
+        /* Galerie photos événements */
+        .event-gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+        
+        .event-img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 8px;
+            transition: transform 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .event-img:hover {
+            transform: scale(1.05);
+        }
+        
+        /* Activités Grid */
+        .activities-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        
+        .activity-card {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            border-radius: 12px;
+            padding: 1.5rem;
+            text-align: center;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border: 2px solid transparent;
+        }
+        
+        .activity-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 30px rgba(110, 72, 170, 0.2);
+            border-color: #6e48aa;
+        }
+        
+        .activity-card h3 {
+            color: #6e48aa;
+            font-size: 1.4rem;
+            margin-bottom: 1rem;
+        }
+        
+        /* WhatsApp Button */
+        .whatsapp-btn {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: #25D366;
+            color: white;
+            padding: 15px;
+            border-radius: 50%;
+            text-decoration: none;
+            font-size: 24px;
+            box-shadow: 0 4px 12px rgba(37, 211, 102, 0.4);
+            transition: all 0.3s ease;
+            z-index: 1000;
+        }
+        
+        .whatsapp-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 6px 20px rgba(37, 211, 102, 0.6);
+        }
+        
+        /* Footer */
+        footer {
+            background: #333;
+            color: white;
+            text-align: center;
+            padding: 2rem 0;
+            margin-top: 3rem;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            nav ul {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .activities-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            header h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <h1>📸 Activités & Événements</h1>
+            <p>Découvrez mes activités journalistiques et événementielles</p>
+        </div>
+    </header>
+    
+    <!-- Navigation -->
+    <nav>
+        <div class="container">
+            <ul>
+                <li><a href="index.html">Accueil</a></li>
+                <li><a href="activites.html">Activités</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+    
+    <!-- Main Content -->
+    <main class="container">
+        <!-- Section Activités Principales -->
+        <section class="section">
+            <h2>🎯 Mes Domaines d'Activité</h2>
+            <div class="activities-grid">
+                <div class="activity-card">
+                    <h3>🎤 Animation & Maîtrise de Cérémonie</h3>
+                    <p>Animation d'événements culturels, concerts, conférences et cérémonies officielles avec professionnalisme et charisme.</p>
+                </div>
+                
+                <div class="activity-card">
+                    <h3>📰 Journalisme Culturel</h3>
+                    <p>Couverture médiatique d'événements socioculturels, interviews d'artistes et reportages sur la scène culturelle congolaise.</p>
+                </div>
+                
+                <div class="activity-card">
+                    <h3>🎵 Management d'Artistes</h3>
+                    <p>Accompagnement et promotion d'artistes émergents à travers BANTO'UP RECORD pour leur développement professionnel.</p>
+                </div>
+                
+                <div class="activity-card">
+                    <h3>🌍 Organisation Touristique</h3>
+                    <p>Conception et organisation d'expériences touristiques authentiques avec BANTOU TOURS pour valoriser les richesses de la RDC.</p>
+                </div>
+                
+                <div class="activity-card">
+                    <h3>📝 Rédaction & Édition</h3>
+                    <p>Production de contenus éditoriaux pour CLUB D'ARTICLE, immortalisant les moments forts de la culture congolaise.</p>
+                </div>
+                
+                <div class="activity-card">
+                    <h3>🎓 Coaching & Consultation</h3>
+                    <p>Formation et accompagnement d'artistes et professionnels de l'événementiel dans leur développement de carrière.</p>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Section Galerie Événements -->
+        <section class="section">
+            <h2>📸 Galerie de Mes Événements</h2>
+            <p style="text-align: center; margin-bottom: 2rem; font-size: 1.1rem;">
+                Quelques moments forts capturés lors de mes interventions et activités professionnelles
+            </p>
+            <div class="event-gallery">
+                <img src="téléchargement.jpg" alt="Événement JO 1" class="event-img">
+                <img src="téléchargement (1).jpg" alt="Événement JO 2" class="event-img">
+                <img src="téléchargement (2).jpg" alt="Événement JO 3" class="event-img">
+                <img src="téléchargement (3).jpg" alt="Événement JO 4" class="event-img">
+                <img src="téléchargement (4).jpg" alt="Événement JO 5" class="event-img">
+                <img src="téléchargement (5).jpg" alt="Événement JO 6" class="event-img">
+            </div>
+        </section>
+        
+        <!-- Section Services -->
+        <section class="section">
+            <h2>🏆 Services Proposés</h2>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem; margin-top: 2rem;">
+                <div style="background: #f8f9fa; padding: 1.5rem; border-radius: 8px; border-left: 4px solid #6e48aa;">
+                    <h3 style="color: #6e48aa;">🎪 Organisation d'Événements</h3>
+                    <p>Conception, planification et exécution d'événements culturels et artistiques de A à Z.</p>
+                </div>
+                <div style="background: #f8f9fa; padding: 1.5rem; border-radius: 8px; border-left: 4px solid #6e48aa;">
+                    <h3 style="color: #6e48aa;">📺 Couverture Médiatique</h3>
+                    <p>Reportages, interviews et documentation audiovisuelle de vos événements.</p>
+                </div>
+                <div style="background: #f8f9fa; padding: 1.5rem; border-radius: 8px; border-left: 4px solid #6e48aa;">
+                    <h3 style="color: #6e48aa;">🎯 Promotion Artistique</h3>
+                    <p>Stratégies de communication et de promotion pour artistes et créateurs.</p>
+                </div>
+                <div style="background: #f8f9fa; padding: 1.5rem; border-radius: 8px; border-left: 4px solid #6e48aa;">
+                    <h3 style="color: #6e48aa;">🗣️ Formations</h3>
+                    <p>Ateliers et formations en communication, prise de parole en public et développement artistique.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+    
+    <!-- Bouton WhatsApp flottant -->
+    <a href="https://wa.me/243999966823" class="whatsapp-btn" target="_blank" title="Contactez-moi sur WhatsApp">
+        📱
+    </a>
+    
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 Jonas Styno Iboko - Tonton JØ. Tous droits réservés.</p>
+            <p style="margin-top: 0.5rem; opacity: 0.8;">Journaliste | Manager Événementiel | Consultant & Coach</p>
+        </div>
+    </footer>
+</body>
+</html>
